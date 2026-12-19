@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Corvin Erdos — Gameplay Programmer · C++ / UE5</title>
+<title>Corvin Erdos — Game Designer · Systems &amp; Level Design</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -416,6 +416,13 @@
   .lightbox-close{position:fixed;top:20px;right:24px;font-family:'Press Start 2P',monospace;font-size:12px;color:var(--green);background:var(--bg);border:2px solid var(--green);padding:6px 14px;cursor:pointer;z-index:10001}
   .lightbox-close:hover{background:var(--green);color:var(--bg)}
   .gallery-img{cursor:zoom-in}
+
+  /* TRACK SWITCH: three homepages (design / game dev / programming) */
+  .track-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; font-family: 'Press Start 2P', monospace; font-size: 9px; }
+  .track-switch-label { color: var(--magenta); margin-right: 4px; }
+  .track-switch a { color: var(--cyan); text-decoration: none; border: 2px solid var(--cyan); padding: 7px 10px; transition: all .2s; }
+  .track-switch a:hover { background: var(--cyan); color: var(--bg); }
+  .track-switch a[aria-current="page"] { background: var(--cyan); color: var(--bg); }
 </style>
 </head>
 <body>
@@ -436,10 +443,17 @@
 
 <!-- HERO -->
 <section id="hero">
-  <p class="hero-status"><span class="hero-status-dot" aria-hidden="true">●</span> OPEN TO ENTRY-LEVEL C++ &amp; GAMEPLAY PROGRAMMING ROLES · GRAD MAY 2027</p>
+  <nav class="track-switch" aria-label="Portfolio focus">
+    <span class="track-switch-label">VIEW:</span>
+    <a href="index.html" aria-current="page">DESIGN</a>
+    <a href="gamedev.html">GAME DEV</a>
+    <a href="programming.html">PROGRAMMING</a>
+  </nav>
+  <p class="hero-status"><span class="hero-status-dot" aria-hidden="true">●</span> OPEN TO ENTRY-LEVEL GAME DESIGN ROLES · GRAD JUNE 2027</p>
   <h1 class="hero-name">HI! I'M CORVIN.</h1>
-  <p class="hero-tagline"><span class="sr-only">Gameplay programmer, C++ developer, real-time 3D</span><span class="blink-cursor-wrap" aria-hidden="true"><span class="rotating-title">GAMEPLAY PROGRAMMER</span></span></p>
-  <p class="hero-positioning">I design the spreadsheets that make players stay up too late. Now I write the code that reads them, too.</p>
+  <p class="hero-tagline"><span class="sr-only">Game designer, systems designer, level designer</span><span class="blink-cursor-wrap" aria-hidden="true"><span class="rotating-title">GAME DESIGNER</span></span></p>
+  <p class="hero-positioning">Design obsessive who dives deep into economy design, combat feel, and progression loops with the technical ability to prototype and ship what I conceive.</p>
+  <p class="hero-positioning">I design the spreadsheets that make players stay up too late.</p>
   <a href="#projects" class="cta-btn">&gt;&gt; PRESS START &lt;&lt;</a>
   <img src="images/HeadshotMasked.png" alt="" class="hero-avatar" aria-hidden="true">
 </section>
@@ -451,14 +465,14 @@
   <h2 class="section-title">// ABOUT_ME</h2>
   <div class="about-grid">
     <img
-      src="images/Headshot2.jpg"
+      src="images/Headshot3.jpg"
       alt="Corvin Erdos headshot"
       class="headshot"
     >
     <div class="about-text">
-      <p>Hi. I'm Corvin, a C++ developer with a designer's brain, studying Computer Science at SNHU (graduating May 2027, 3.9 GPA). I build gameplay and real-time systems, ship tools other developers rely on, and teach C++ one-on-one.</p>
+      <p>Hi. I'm Corvin, a game designer studying Computer Science at SNHU (graduating June 2027, 3.9 GPA). I dive deep into economy design, combat feel, and progression loops, and I have the technical ability to prototype and ship what I design.</p>
       <br>
-      <p>I've shipped a C++ Unreal plugin with 75k+ downloads, built data-driven gameplay systems, and designed award-winning jam games. Because I think like a designer, I know which systems players will actually feel. My ideal Friday night is still spent buried in a design doc with a Coke Zero in my hand.</p>
+      <p>I've done contract level design on an in-production UE5 open-world game, designed the upgrade economy for a roguelike, made award-winning jam games, and written game design video essays with 1.6M+ views. My ideal Friday night is still spent buried in a design doc with a Coke Zero in my hand.</p>
       <br>
       <p>Tools: <strong style="color:var(--cyan)">C++ (17/20), Python, GML · Unreal Engine 5 (C++ &amp; Blueprints), OpenGL, GameMaker, Unity · CMake, Git, Linux, Visual Studio · Maya, 3ds Max</strong></p>
     </div>
@@ -472,6 +486,39 @@
   <div class="skills-inner">
     <h2 class="section-title">// SKILL_TREE</h2>
     <div class="skill-tree" role="region" aria-label="Skill tree">
+
+      <!-- GAME DESIGN -->
+      <div class="st-section">
+        <div class="st-root">▶ GAME DESIGN</div>
+        <div class="st-mids">
+          <div class="st-mid-row">
+            <span class="st-mid">GAMEPLAY SYSTEMS</span>
+            <span class="st-arrow">→</span>
+            <div class="st-leaves">
+              <span class="st-leaf">COMBAT DESIGN</span>
+              <span class="st-leaf">BALANCING &amp; ECONOMY</span>
+              <span class="st-leaf">PROGRESSION</span>
+              <span class="st-leaf">ROGUELIKE DESIGN</span>
+            </div>
+          </div>
+          <div class="st-mid-row">
+            <span class="st-mid">LEVEL DESIGN</span>
+            <span class="st-arrow">→</span>
+            <div class="st-leaves">
+              <span class="st-leaf">BLOCKOUT &amp; GREYBOX</span>
+              <span class="st-leaf">ENVIRONMENTAL ART</span>
+            </div>
+          </div>
+          <div class="st-mid-row">
+            <span class="st-mid">NARRATIVE DESIGN</span>
+            <span class="st-arrow">→</span>
+            <div class="st-leaves">
+              <span class="st-leaf">WORLD BUILDING</span>
+              <span class="st-leaf">DIALOGUE SYSTEMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- PROGRAMMING -->
       <div class="st-section">
@@ -502,39 +549,6 @@
               <span class="st-leaf">DATA-DRIVEN DESIGN</span>
               <span class="st-leaf">PROCEDURAL GENERATION</span>
               <span class="st-leaf">MULTI-THREADED LOADING</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- GAME DESIGN -->
-      <div class="st-section">
-        <div class="st-root">▶ GAME DESIGN</div>
-        <div class="st-mids">
-          <div class="st-mid-row">
-            <span class="st-mid">GAMEPLAY SYSTEMS</span>
-            <span class="st-arrow">→</span>
-            <div class="st-leaves">
-              <span class="st-leaf">COMBAT DESIGN</span>
-              <span class="st-leaf">BALANCING &amp; ECONOMY</span>
-              <span class="st-leaf">PROGRESSION</span>
-              <span class="st-leaf">ROGUELIKE DESIGN</span>
-            </div>
-          </div>
-          <div class="st-mid-row">
-            <span class="st-mid">LEVEL DESIGN</span>
-            <span class="st-arrow">→</span>
-            <div class="st-leaves">
-              <span class="st-leaf">BLOCKOUT &amp; GREYBOX</span>
-              <span class="st-leaf">ENVIRONMENTAL ART</span>
-            </div>
-          </div>
-          <div class="st-mid-row">
-            <span class="st-mid">NARRATIVE DESIGN</span>
-            <span class="st-arrow">→</span>
-            <div class="st-leaves">
-              <span class="st-leaf">WORLD BUILDING</span>
-              <span class="st-leaf">DIALOGUE SYSTEMS</span>
             </div>
           </div>
         </div>
@@ -573,82 +587,43 @@
   <img src="images/sitting.png" alt="" class="sitting" aria-hidden="true">
 </div>
 
-<!-- PROGRAMMING (id "projects" so the nav PORTFOLIO link and PRESS START land here) -->
+
+<!-- DESIGN WORK (id "projects" so the nav PORTFOLIO link and PRESS START land here) -->
 <section id="projects">
-<h2 class="section-title">// PROGRAMMING</h2>
+<h2 class="section-title">// DESIGN_WORK</h2>
   <div class="projects-grid">
 
     <div class="project-card featured">
       <span class="featured-tag">★ FEATURED</span>
-      <img src="images/SNG.jpg" alt="Simple Noise Generators plugin screenshot" class="project-thumb">
+      <img src="images/tlou-thumb.jpg" alt="The Last of Us Part II: the overgrown Hillcrest street sign" class="project-thumb">
       <div class="project-body">
-        <div class="project-title">SIMPLE NOISE GENERATORS</div>
-        <div class="project-meta">2024 – PRESENT &nbsp;|&nbsp; C++ PLUGIN DEVELOPER &nbsp;|&nbsp; STUDIO REBORNE</div>
-        <p class="project-desc">A C++ Unreal Engine plugin with <strong style="color:var(--green)">75,000+ downloads</strong> and a 4.7★ rating on Fab.</p>
-        <p class="project-desc">A Blueprint-callable noise library (Perlin, Worley, Voronoi and circle noise, 1D–4D) with seeded, cell-based generation. Maintained across Unreal Engine versions, with updates driven by an 82-member Discord.</p>
+        <div class="project-title">TLOU2 HILLCREST ANALYSIS</div>
+        <div class="project-meta">2026 &nbsp;|&nbsp; PERSONAL PROJECT &nbsp;|&nbsp; LEVEL DESIGN &amp; ENEMY AI ANALYSIS</div>
+        <p class="project-desc">Level design breakdown of Hillcrest from The Last of Us Part II: how one stealth room shows the player three routes, and why the enemy sightlines make them necessary.</p>
+        <p class="project-desc">Rebuilt the room and a general enemy behavior tree in Unreal Engine 5, then traced the level's cat-and-mouse pacing and how Boris's story mirrors Ellie's.</p>
 <div class="project-actions">
-  <a href="project_noise_generators.html" class="btn-view">&gt; VIEW PROJECT</a>
-
+  <a href="project_tlou_hillcrest.html" class="btn-view">&gt; VIEW PROJECT</a>
 </div>
       </div>
     </div>
 
     <div class="project-card featured">
       <span class="featured-tag">★ FEATURED</span>
-      <img src="images/rt-01-final.png" alt="Ray tracer render: hundreds of diffuse, metal and glass spheres with depth of field" class="project-thumb">
+      <img src="images/ltm-thumb.jpg" alt="Apex Legends LTM Analysis title slide" class="project-thumb">
       <div class="project-body">
-        <div class="project-title">RAY TRACER</div>
-        <div class="project-meta">2026 &nbsp;|&nbsp; SOLO &nbsp;|&nbsp; C++17 &nbsp;|&nbsp; CMAKE</div>
-        <p class="project-desc">A CPU path tracer in C++17, built from <em>Ray Tracing in One Weekend</em>: diffuse, metal and glass materials, antialiasing and depth of field, with no engine or graphics API.</p>
-        <p class="project-desc">Extended with PNG output, a cross-platform CMake build (Visual Studio and GCC) and a tagged v1.0 release.</p>
+        <div class="project-title">APEX LTM ANALYSIS</div>
+        <div class="project-meta">2026 &nbsp;|&nbsp; PERSONAL PROJECT &nbsp;|&nbsp; BATTLE ROYALE MODE ANALYSIS &amp; PITCH DECK</div>
+        <p class="project-desc">Battle royale mode analysis: why do some Apex Legends modes stay while others disappear? A scored, tiered breakdown of six LTMs.</p>
+        <p class="project-desc">Turned the analysis into Re-Kill, an original LTM concept where kills earn your team respawns, with a test plan and starting metrics.</p>
 <div class="project-actions">
-  <a href="project_ray_tracer.html" class="btn-view">&gt; VIEW PROJECT</a>
+  <a href="project_ltm_analysis.html" class="btn-view">&gt; VIEW PROJECT</a>
 </div>
       </div>
     </div>
 
     <div class="project-card featured">
       <span class="featured-tag">★ FEATURED</span>
-      <img src="images/ur-04-environment.png" alt="Undisclosed roguelike: wagon convoy restoring color to a desaturated hex world" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">UNDISCLOSED ROGUELIKE&nbsp;</div>
-        <div class="project-meta">2022 – 2024 &nbsp;|&nbsp; DESIGNER / DEVELOPER (CONTRACT) &nbsp;|&nbsp; UNREAL ENGINE 5</div>
-        <p class="project-desc">Procedural hex-world generator that streams level instances with multi-threaded tile loading, so new tiles are ready before the player reaches them.</p>
-        <p class="project-desc">Also designed the upgrade economy for this Snake x Civilization roguelike: 10 wagon types and 14 perks.</p>
-<div class="project-actions">
-  <a href="project_undisclosed_roguelike.html" class="btn-view">&gt; VIEW PROJECT</a>
-</div>
-      </div>
-    </div>
-
-    <div class="project-card featured">
-      <span class="featured-tag">★ FEATURED</span>
-      <img src="images/Cowboy Coots Thumb.png" alt="Cowboy Coots game screenshot" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">COWBOY COOTS</div>
-		<div class="project-meta">2023 &nbsp;|&nbsp; SOLE PROGRAMMER / DESIGNER &nbsp;|&nbsp; UNREAL ENGINE 5</div>
-		<p class="project-desc"><strong style="color:var(--green)">★ 1st Place Visuals — Ludwig Jam 2023</strong></p>
-        <p class="project-desc">Beat-synced bullet patterns authored as data: a controller owns timing and the beat, a generator owns placement, direction and speed.</p>
-        <p class="project-desc">Reflex time dilation, a DataTable-driven dialogue system, Paper2D sprites lit in 3D, and Level Sequencer cutscenes.</p>
-<div class="project-actions">
-  <a href="project_cowboy_coots.html" class="btn-view">&gt; VIEW PROJECT</a>
-</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-<h2 class="section-title">// EXPERIENCE</h2>
-  <div class="projects-grid">
-
-    <div class="project-card featured">
-      <span class="featured-tag">★ FEATURED</span>
-      <img src="images/ss-capsule.png" alt="Salt Sweeper title art: a giant hand reaching over a minesweeper board in a salt cave" class="project-thumb">
+            <img src="images/ss-capsule.png" alt="Salt Sweeper title art: a giant hand reaching over a minesweeper board in a salt cave" class="project-thumb">
       <div class="project-body">
         <div class="project-title">SALT SWEEPER</div>
         <div class="project-meta">2023 – PRESENT &nbsp;|&nbsp; DESIGNER / DEVELOPER&nbsp; | STUDIO REBORNE&nbsp;</div>
@@ -661,55 +636,16 @@
       </div>
     </div>
 
-    <div class="project-card">
-      <img src="images/gr-thumb.jpg" alt="GameReady.dev homepage: Become a real game developer, 1-on-1 live mentorship" class="project-thumb">
+    <div class="project-card featured">
+      <span class="featured-tag">★ FEATURED</span>
+            <img src="images/ur-04-environment.png" alt="Undisclosed roguelike: wagon convoy restoring color to a desaturated hex world" class="project-thumb">
       <div class="project-body">
-        <div class="project-title">GAMEREADY.DEV</div>
-        <div class="project-meta">2026 – PRESENT &nbsp;|&nbsp; GAME DEV INSTRUCTOR &amp; UNREAL ENGINE DEVELOPER</div>
-        <p class="project-desc">Teach C++ 1:1, mostly outside Unreal: core language, memory management, and object-oriented design.</p>
-        <p class="project-desc">Deliver UE5 gameplay systems for client projects, including scripting and balancing for an undisclosed mobile game.</p>
+        <div class="project-title">UNDISCLOSED ROGUELIKE&nbsp;</div>
+        <div class="project-meta">2022 – 2024 &nbsp;|&nbsp; DESIGNER / DEVELOPER (CONTRACT) &nbsp;|&nbsp; UNREAL ENGINE 5</div>
+        <p class="project-desc">Designed the upgrade economy for this Snake x Civilization roguelike: 10 wagon types and 14 perks.</p>
+        <p class="project-desc">Also built the procedural hex-world generator that streams level instances with multi-threaded tile loading.</p>
 <div class="project-actions">
-  <a href="project_gameready.html" class="btn-view">&gt; VIEW PROJECT</a>
-</div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <img src="images/axima-02-annotated.png" alt="Axima Ruins level map annotated with the main path, optional path, and secrets" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">AXIMA (ZYNDRAX)</div>
-        <div class="project-meta">2025 – 2026 |&nbsp;  LEVEL DESIGNER</div>
-        <p class="project-desc">Contracted level design on an in-production UE5 open-world monster tamer.&nbsp;</p>
-        <p class="project-desc">Blocked out levels in greybox, designed puzzles, dressed and lit every level with modular kits, worked with dev team to integrate current gameplay, developed level design tools.</p>
-<div class="project-actions">
-  <a href="project_axima.html" class="btn-view">&gt; VIEW PROJECT</a>
-
-</div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <img src="https://images.squarespace-cdn.com/content/v1/683deee7a675487836cdbfcf/7f479709-68a1-4e15-a5fa-ae480e54412b/HighresScreenshot00000.png" alt="Bravo Media digital human in Unreal Engine" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">BRAVO MEDIA</div>
-        <div class="project-meta">2023 – 2024 &nbsp;|&nbsp; UNREAL ENGINE DESIGNER</div>
-        <p class="project-desc">Production-grade real-time digital human built in UE5 for Usher's 2025 US tour.&nbsp;</p>
-        <p class="project-desc">Sculpted facial mesh, groomed hair, created cloth physics, and animated character to be used in real-time animation.</p>
-<div class="project-actions">
-  <a href="project_bravo_media.html" class="btn-view">&gt; VIEW PROJECT</a>
-</div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <img src="images/id-thumb.jpg" alt="iD Tech students working together in a computer lab" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">iD TECH</div>
-        <div class="project-meta">2026 &nbsp;|&nbsp; GAME DESIGN INSTRUCTOR</div>
-        <p class="project-desc">Took classes of 6–12 students from zero experience to a playable multi-level game in 7 weeks.</p>
-        <p class="project-desc">Wrote and taught curriculum on design theory, greyboxing, GDDs, player psychology, and engine fundamentals across GameMaker, Unreal, and Unity.</p>
-<div class="project-actions">
-  <a href="project_id_tech.html" class="btn-view">&gt; VIEW PROJECT</a>
+  <a href="project_undisclosed_roguelike.html" class="btn-view">&gt; VIEW PROJECT</a>
 </div>
       </div>
     </div>
@@ -719,23 +655,10 @@
 
 <div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
 
-<!-- DESIGN WORK: analysis, jams and competitions, video essays -->
-<section id="design">
-<h2 class="section-title">// DESIGN_WORK</h2>
+<!-- GAMES AND JAMS -->
+<section id="games">
+<h2 class="section-title">// GAMES_AND_JAMS</h2>
   <div class="projects-grid">
-
-    <div class="project-card">
-      <img src="images/ltm-thumb.jpg" alt="Apex Legends LTM Analysis title slide" class="project-thumb">
-      <div class="project-body">
-        <div class="project-title">APEX LTM ANALYSIS</div>
-        <div class="project-meta">2026 &nbsp;|&nbsp; PERSONAL PROJECT &nbsp;|&nbsp; BATTLE ROYALE MODE ANALYSIS &amp; PITCH DECK</div>
-        <p class="project-desc">Battle royale mode analysis: why do some Apex Legends modes stay while others disappear? A scored, tiered breakdown of six LTMs.</p>
-        <p class="project-desc">Turned the analysis into Re-Kill, an original LTM concept where kills earn your team respawns, with a test plan and starting metrics.</p>
-<div class="project-actions">
-  <a href="project_ltm_analysis.html" class="btn-view">&gt; VIEW PROJECT</a>
-</div>
-      </div>
-    </div>
 
     <div class="project-card">
       <img src="images/cat-keyart.png" alt="Cat-Tastic key art: Mr. Dubois and his cats in the dark" class="project-thumb">
@@ -766,6 +689,20 @@
     </div>
 
     <div class="project-card">
+            <img src="images/Cowboy Coots Thumb.png" alt="Cowboy Coots game screenshot" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">COWBOY COOTS</div>
+		<div class="project-meta">2023 &nbsp;|&nbsp; SOLE PROGRAMMER / DESIGNER &nbsp;|&nbsp; UNREAL ENGINE 5</div>
+		<p class="project-desc"><strong style="color:var(--green)">★ 1st Place Visuals — Ludwig Jam 2023</strong></p>
+        <p class="project-desc">Beat-synced bullet patterns authored as data: a controller owns timing and the beat, a generator owns placement, direction and speed.</p>
+        <p class="project-desc">Reflex time dilation, a DataTable-driven dialogue system, Paper2D sprites lit in 3D, and Level Sequencer cutscenes.</p>
+<div class="project-actions">
+  <a href="project_cowboy_coots.html" class="btn-view">&gt; VIEW PROJECT</a>
+</div>
+      </div>
+    </div>
+
+    <div class="project-card">
       <img src="images/PHASE 1.png" alt="PHASE game screenshot" class="project-thumb">
       <div class="project-body">
         <div class="project-title">PHASE</div>
@@ -780,6 +717,69 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<h2 class="section-title">// EXPERIENCE</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <img src="images/axima-02-annotated.png" alt="Axima Ruins level map annotated with the main path, optional path, and secrets" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">AXIMA (ZYNDRAX)</div>
+        <div class="project-meta">2025 – 2026 |&nbsp;  LEVEL DESIGNER</div>
+        <p class="project-desc">Contracted level design on an in-production UE5 open-world monster tamer.&nbsp;</p>
+        <p class="project-desc">Blocked out levels in greybox, designed puzzles, dressed and lit every level with modular kits, worked with dev team to integrate current gameplay, developed level design tools.</p>
+<div class="project-actions">
+  <a href="project_axima.html" class="btn-view">&gt; VIEW PROJECT</a>
+
+</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="images/gr-thumb.jpg" alt="GameReady.dev homepage: Become a real game developer, 1-on-1 live mentorship" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">GAMEREADY.DEV</div>
+        <div class="project-meta">2026 – PRESENT &nbsp;|&nbsp; GAME DEV INSTRUCTOR &amp; UNREAL ENGINE DEVELOPER</div>
+        <p class="project-desc">Teach C++ 1:1, mostly outside Unreal: core language, memory management, and object-oriented design.</p>
+        <p class="project-desc">Deliver UE5 gameplay systems for client projects, including scripting and balancing for an undisclosed mobile game.</p>
+<div class="project-actions">
+  <a href="project_gameready.html" class="btn-view">&gt; VIEW PROJECT</a>
+</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="images/id-thumb.jpg" alt="iD Tech students working together in a computer lab" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">iD TECH</div>
+        <div class="project-meta">2026 &nbsp;|&nbsp; GAME DESIGN INSTRUCTOR</div>
+        <p class="project-desc">Took classes of 6–12 students from zero experience to a playable multi-level game in 7 weeks.</p>
+        <p class="project-desc">Wrote and taught curriculum on design theory, greyboxing, GDDs, player psychology, and engine fundamentals across GameMaker, Unreal, and Unity.</p>
+<div class="project-actions">
+  <a href="project_id_tech.html" class="btn-view">&gt; VIEW PROJECT</a>
+</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/683deee7a675487836cdbfcf/7f479709-68a1-4e15-a5fa-ae480e54412b/HighresScreenshot00000.png" alt="Bravo Media digital human in Unreal Engine" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">BRAVO MEDIA</div>
+        <div class="project-meta">2023 – 2024 &nbsp;|&nbsp; UNREAL ENGINE DESIGNER</div>
+        <p class="project-desc">Production-grade real-time digital human built in UE5 for Usher's 2025 US tour.&nbsp;</p>
+        <p class="project-desc">Sculpted facial mesh, groomed hair, created cloth physics, and animated character to be used in real-time animation.</p>
+<div class="project-actions">
+  <a href="project_bravo_media.html" class="btn-view">&gt; VIEW PROJECT</a>
+</div>
+      </div>
+    </div>
+
     <div class="project-card">
       <img src="images/MC.jpg" alt="Studio Reborne YouTube channel" class="project-thumb">
       <div class="project-body">
@@ -790,6 +790,43 @@
 <div class="project-actions">
   <a href="project_studio_reborne.html" class="btn-view">&gt; VIEW PROJECT</a>
 
+</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<!-- PROGRAMMING -->
+<section id="programming">
+<h2 class="section-title">// PROGRAMMING</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+            <img src="images/SNG.jpg" alt="Simple Noise Generators plugin screenshot" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">SIMPLE NOISE GENERATORS</div>
+        <div class="project-meta">2024 – PRESENT &nbsp;|&nbsp; C++ PLUGIN DEVELOPER &nbsp;|&nbsp; STUDIO REBORNE</div>
+        <p class="project-desc">A C++ Unreal Engine plugin with <strong style="color:var(--green)">75,000+ downloads</strong> and a 4.7★ rating on Fab.</p>
+        <p class="project-desc">A Blueprint-callable noise library (Perlin, Worley, Voronoi and circle noise, 1D–4D) with seeded, cell-based generation. Maintained across Unreal Engine versions, with updates driven by an 82-member Discord.</p>
+<div class="project-actions">
+  <a href="project_noise_generators.html" class="btn-view">&gt; VIEW PROJECT</a>
+
+</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+            <img src="images/rt-01-final.png" alt="Ray tracer render: hundreds of diffuse, metal and glass spheres with depth of field" class="project-thumb">
+      <div class="project-body">
+        <div class="project-title">RAY TRACER</div>
+        <div class="project-meta">2026 &nbsp;|&nbsp; SOLO &nbsp;|&nbsp; C++17 &nbsp;|&nbsp; CMAKE</div>
+        <p class="project-desc">A CPU path tracer in C++17, built from <em>Ray Tracing in One Weekend</em>: diffuse, metal and glass materials, antialiasing and depth of field, with no engine or graphics API.</p>
+        <p class="project-desc">Extended with PNG output, a cross-platform CMake build (Visual Studio and GCC) and a tagged v1.0 release.</p>
+<div class="project-actions">
+  <a href="project_ray_tracer.html" class="btn-view">&gt; VIEW PROJECT</a>
 </div>
       </div>
     </div>
@@ -814,10 +851,12 @@
 
 <div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
 
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
 <!-- CONTACT -->
 <section id="contact">
   <h2 class="section-title">// CONTACT.EXE</h2>
-  <p style="margin-bottom:32px;font-size:14px;color:var(--text)">Hiring an entry-level gameplay, engine, or simulation programmer? I'd love to hear what you're building — let's talk.</p>
+  <p style="margin-bottom:32px;font-size:14px;color:var(--text)">Hiring an entry-level game designer? I'd love to hear what you're building — let's talk.</p>
   <div class="contact-grid">
     <div class="contact-item">
       <div class="contact-label">EMAIL</div>
@@ -858,7 +897,7 @@
 </footer>
 
 <script>
-  const titles = ['GAMEPLAY PROGRAMMER', 'C++ DEVELOPER', 'REAL-TIME 3D'];
+  const titles = ['GAME DESIGNER', 'SYSTEMS DESIGNER', 'LEVEL DESIGNER'];
   let i = 0;
   const el = document.querySelector('.rotating-title');
   el.style.transition = 'opacity 0.3s';
@@ -912,12 +951,14 @@
     </div>
   </div>
 </div>
+<script>try{sessionStorage.setItem('home','index.html');}catch(e){}</script>
 <script src="invites.js"></script>
 <script>
 (function(){
   var code=new URLSearchParams(location.search).get('r');
   var data=code&&window.INVITES&&window.INVITES[code.toLowerCase()];
   if(!data)return;
+  if(data.home&&data.home!=='index.html'&&/^(index|gamedev|programming)\.html$/.test(data.home)){location.replace(data.home+location.search+location.hash);return;}
   var ov=document.getElementById('invite');
   var tEl=document.getElementById('inviteTitle');tEl.textContent='WELCOME,';var nEl=document.createElement('span');nEl.className='invite-name';nEl.textContent=data.company.toUpperCase()+'!';tEl.appendChild(nEl);
   document.getElementById('inviteTeam').textContent=data.team.toUpperCase();

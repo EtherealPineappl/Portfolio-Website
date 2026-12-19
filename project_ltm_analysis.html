@@ -75,6 +75,8 @@
   .proj-hero.has-banner{background-image:linear-gradient(90deg,rgba(35,37,38,.97) 0%,rgba(35,37,38,.9) 42%,rgba(35,37,38,.55) 72%,rgba(35,37,38,.3) 100%),var(--hero-img);background-size:cover;background-position:center;min-height:400px;display:flex;align-items:center}
   .proj-hero.has-banner .proj-hero-inner{width:100%}
   @media(max-width:640px){.proj-hero.has-banner{min-height:0;background-image:linear-gradient(rgba(35,37,38,.9),rgba(35,37,38,.9)),var(--hero-img)}}
+  .deck-embed{width:100%;max-width:1000px;aspect-ratio:16/9;border:3px solid var(--cyan);background:var(--bg2);margin-bottom:16px}
+  .deck-embed iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
@@ -99,8 +101,18 @@
 
 <div class="content-wrap">
   <h2 class="section-title">// OVERVIEW</h2>
-  <p class="proj-overview">I don't just play live-service games. I study why their modes succeed or disappear. This deck scores six Apex Legends limited-time modes on permanence, return frequency, developer signals, and community demand, sorts them into tiers, and pulls out what the winners have in common. Then it puts that analysis to work in an original LTM concept, Re-Kill, where kills earn your team respawns.</p>
+  <p class="proj-overview">When I play live-service games, I can't help but analyze every detail about them: why some modes stay and others disappear. This deck scores six Apex Legends limited-time modes on permanence, return frequency, developer signals, and community demand, sorts them into tiers, and pulls out what the winners have in common. Then it puts that analysis to work in an original LTM concept, Re-Kill, where kills earn your team respawns.</p>
   <p class="proj-overview" style="margin-top:12px;font-size:12px;opacity:.8">Fan analysis and concept, not affiliated with Respawn or EA.</p>
+</div>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<div class="content-wrap">
+  <h2 class="section-title">// THE_DECK</h2>
+  <div class="deck-embed">
+    <iframe src="https://embed.figma.com/slides/a4uEFUdY6BfUTQfu1EfLXb/LTM-Analysis-and-Pitch-Deck-%7C-Portfolio?embed-host=share" title="Apex Legends LTM Analysis and Re-Kill pitch deck (Figma)" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p class="ld-step-text">Use the arrows to step through the live deck. Every slide is also below as an image.</p>
 </div>
 
 <div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
@@ -130,11 +142,11 @@
 <div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
 
 <div class="content-wrap">
-  <h2 class="section-title">// THE_DECK</h2>
+  <h2 class="section-title">// ALL_SLIDES</h2>
   <p class="ld-step-text">Click any slide to view it full screen.</p>
   <div style="display:grid;gap:24px;max-width:1000px">
     <img src="images/ltm-01.jpg" alt="Slide 1: Title slide: Apex Legends LTM Analysis, and my original concept LTM. Fan analysis, not affiliated with Respawn or EA" class="gallery-img" loading="lazy">
-    <img src="images/ltm-02.jpg" alt="Slide 2: I don't just play live-service games. I study why their modes succeed or disappear" class="gallery-img" loading="lazy">
+    <img src="images/ltm-02.jpg" alt="Slide 2: Hey! I'm Corvin. When I play live-service games, I can't help but analyze every detail about them. This is what that looks like" class="gallery-img" loading="lazy">
     <img src="images/ltm-03.jpg" alt="Slide 3: In this deck: LTM and game mode analysis (slides 4-15), and the original LTM concept Re-Kill (slides 16-22)" class="gallery-img" loading="lazy">
     <img src="images/ltm-04.jpg" alt="Slide 4: Scoring criteria, rated 1-5: permanence, return frequency, developer signals, community demand" class="gallery-img" loading="lazy">
     <img src="images/ltm-05.jpg" alt="Slide 5: LTM performance tiers based on public data: Gold, Diamond, Predator" class="gallery-img" loading="lazy">
@@ -182,5 +194,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('active'))closeLb();});
 })();
 </script>
+<!-- Send "back" links to the homepage the visitor came from (design / game dev / programming) -->
+<script>(function(){try{var h=sessionStorage.getItem('home');if(!h||h==='index.html'||!/^(gamedev|programming)\.html$/.test(h))return;document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/^index\.html/,h));});}catch(e){}})();</script>
 </body>
 </html>

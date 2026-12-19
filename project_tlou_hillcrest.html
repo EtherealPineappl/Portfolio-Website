@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLOU2 Hillcrest Analysis — Corvin Erdos</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#97A4A6;--magenta:#D9C7B8;--cyan:#80AAB0;--bg:#232526;--bg2:#3A3D40;--text:#F2F2F2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip-link{position:absolute;top:-40px;left:0;background:var(--green);color:var(--bg);font-family:'Press Start 2P',monospace;font-size:10px;padding:8px 16px;z-index:9999;text-decoration:none;transition:top .2s}
+  .skip-link:focus{top:0}
+  body{background:var(--bg);color:var(--text);font-family:'Courier New',Courier,monospace;font-size:14px;line-height:1.7;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9998}
+  h1,h2,h3{font-family:'Press Start 2P',monospace}
+  a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  nav{background:var(--bg2);border-bottom:3px solid var(--green);padding:16px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;font-family:'Press Start 2P',monospace}
+  .nav-logo{color:var(--green);font-size:10px;text-decoration:none}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--cyan);text-decoration:none;font-size:10px;border:2px solid transparent;padding:4px 8px;transition:all .2s}
+  .nav-links a:hover{border-color:var(--cyan);color:var(--bg);background:var(--cyan)}
+  .divider{color:var(--green);text-align:center;overflow:hidden;white-space:nowrap;font-size:12px;padding:6px 0;opacity:.5}
+  .section-title{color:var(--magenta);font-size:clamp(10px,2vw,16px);margin-bottom:40px;text-shadow:0 0 10px var(--magenta)}
+  .content-wrap{padding:60px 40px;max-width:1100px;margin:0 auto}
+  footer{background:var(--bg2);border-top:4px solid var(--green);text-align:center;padding:24px}
+  .footer-text{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--green)}
+  .back-btn{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--cyan);text-decoration:none;border:2px solid var(--cyan);padding:8px 14px;display:inline-block;margin-bottom:40px;transition:all .2s}
+  .back-btn:hover{background:var(--cyan);color:var(--bg)}
+  .proj-hero{background-color:var(--bg);background-image:radial-gradient(rgba(0,255,65,.1) 1px,transparent 1px);background-size:20px 20px;border-bottom:4px solid var(--green);padding:60px 40px 50px}
+  .proj-hero-inner{max-width:1100px;margin:0 auto}
+  .proj-title{font-size:clamp(14px,3vw,28px);color:var(--green);text-shadow:0 0 20px var(--green);margin-bottom:16px}
+  .proj-meta{color:var(--magenta);font-family:'Press Start 2P',monospace;font-size:10px;margin-bottom:28px}
+  .proj-overview{font-size:15px;color:var(--text);max-width:720px;line-height:1.85}
+  .award-tag{display:inline-block;border:3px solid var(--green);color:var(--green);font-family:'Press Start 2P',monospace;font-size:9px;padding:8px 16px;margin-top:24px;text-shadow:0 0 8px var(--green)}
+  .cta-btn{font-family:'Press Start 2P',monospace;font-size:10px;background:transparent;color:var(--green);border:3px solid var(--green);padding:12px 24px;text-decoration:none;display:inline-block;transition:all .2s;margin-top:24px;margin-left:16px}
+  .cta-btn:hover{background:var(--green);color:var(--bg);box-shadow:0 0 20px var(--green)}
+  .video-placeholder{border:3px dashed var(--cyan);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;color:var(--cyan);font-family:'Press Start 2P',monospace;font-size:9px;text-align:center;padding:40px;gap:20px}
+  .video-placeholder p{line-height:2;max-width:500px}
+  .video-placeholder code{font-size:11px;color:var(--green);background:var(--bg);padding:10px 16px;border:1px solid var(--green);display:block;max-width:100%;word-break:break-all;font-family:'Courier New',monospace;text-align:left;margin-top:8px}
+  .yt-embed{width:100%;aspect-ratio:16/9;border:3px solid var(--green);display:block}
+  .resp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .resp-card{border:3px solid var(--cyan);background:var(--bg2);padding:28px}
+  .resp-card-title{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--cyan);margin-bottom:16px;line-height:1.6}
+  .resp-card p{font-size:13px;color:var(--text);line-height:1.85}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .gallery-img{width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--magenta);display:block;transition:border-color .2s}
+  .gallery-img:hover{border-color:var(--cyan)}
+  @media(max-width:640px){nav{padding:12px 16px;flex-direction:column;gap:12px}.content-wrap,.proj-hero{padding:40px 16px}}
+
+  /* LIGHTBOX */
+  .lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10000;align-items:center;justify-content:center;cursor:zoom-out}
+  .lightbox-overlay.active{display:flex}
+  .lightbox-img{max-width:95vw;max-height:95vh;object-fit:contain;border:3px solid var(--green);box-shadow:0 0 40px rgba(0,255,65,.3)}
+  .lightbox-close{position:fixed;top:20px;right:24px;font-family:'Press Start 2P',monospace;font-size:12px;color:var(--green);background:var(--bg);border:2px solid var(--green);padding:6px 14px;cursor:pointer;z-index:10001}
+  .lightbox-close:hover{background:var(--green);color:var(--bg)}
+  .gallery-img{cursor:zoom-in}
+  /* DESIGN PROCESS BREAKDOWN */
+  .ld-section{margin-bottom:60px}
+  .ld-section:last-child{margin-bottom:0}
+  .ld-step-label{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan);margin-bottom:10px;letter-spacing:.08em}
+  .ld-step-title{font-family:'Press Start 2P',monospace;font-size:clamp(9px,1.5vw,13px);color:var(--green);margin-bottom:20px;line-height:1.7;text-shadow:0 0 8px var(--green)}
+  .ld-step-text{font-size:14px;color:var(--text);line-height:1.9;margin-bottom:28px;max-width:720px}
+  .ld-imgs{display:grid;gap:16px}
+  .ld-imgs.cols-1{grid-template-columns:1fr;max-width:680px}
+  .ld-imgs.cols-2{grid-template-columns:repeat(2,1fr)}
+  .ld-sep{border-top:1px solid var(--bg2);margin:0 0 60px}
+  .ld-sub{margin-bottom:32px}
+  .ld-sub:last-child{margin-bottom:0}
+  .ld-sub-text{font-size:14px;color:var(--text);line-height:1.9;margin-bottom:16px;max-width:720px}
+  @media(max-width:640px){.ld-imgs.cols-2{grid-template-columns:1fr}}
+
+  /* IMAGE SLOT — empty picture frame. Swap for <img class="gallery-img" src="images/..." alt="..."> */
+  .img-slot{width:100%;aspect-ratio:16/9;border:3px dashed var(--magenta);background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--magenta);font-family:'Press Start 2P',monospace;font-size:8px;line-height:2}
+  .proj-hero.has-banner{background-image:linear-gradient(90deg,rgba(35,37,38,.97) 0%,rgba(35,37,38,.9) 42%,rgba(35,37,38,.55) 72%,rgba(35,37,38,.3) 100%),var(--hero-img);background-size:cover;background-position:center;min-height:400px;display:flex;align-items:center}
+  .proj-hero.has-banner .proj-hero-inner{width:100%}
+  @media(max-width:640px){.proj-hero.has-banner{min-height:0;background-image:linear-gradient(rgba(35,37,38,.9),rgba(35,37,38,.9)),var(--hero-img)}}
+  .deck-embed{width:100%;max-width:1000px;aspect-ratio:16/9;border:3px solid var(--cyan);background:var(--bg2);margin-bottom:16px}
+  .deck-embed iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">SKIP TO CONTENT</a>
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-logo">CORVIN ERDOS</a>
+  <div class="nav-links">
+    <a href="index.html#projects">PORTFOLIO</a>
+    <a href="index.html#contact">CONTACT</a>
+    <a href="https://www.linkedin.com/in/corvin-erdos/" target="_blank" rel="noopener">LINKEDIN<span class="sr-only"> (opens in new tab)</span></a>
+  </div>
+</nav>
+<main id="main-content">
+<div class="proj-hero has-banner" style="--hero-img:url('images/hero-tlou_hillcrest.jpg')">
+  <div class="proj-hero-inner">
+    <a href="index.html" class="back-btn">&lt;&lt; BACK TO PORTFOLIO</a>
+    <h1 class="proj-title">TLOU2: HILLCREST ANALYSIS</h1>
+    <p class="proj-meta">2026 &nbsp;|&nbsp; PERSONAL PROJECT &nbsp;|&nbsp; LEVEL DESIGN &amp; ENEMY AI ANALYSIS &nbsp;|&nbsp; UNREAL ENGINE 5</p>
+    <p class="proj-overview">How my favorite level in The Last of Us Part II gives the player choices, and why it has to.</p>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <h2 class="section-title">// OVERVIEW</h2>
+  <p class="proj-overview">A level design breakdown of Hillcrest from The Last of Us Part II. I rebuilt its first stealth room in Unreal Engine 5 to map the routes it offers and the enemy sightlines that make those routes necessary, built a general enemy behavior tree to show how the human enemies decide what to do, and traced how the level's pacing and story fit together.</p>
+  <p class="proj-overview" style="margin-top:12px;font-size:12px;opacity:.8">Fan analysis, not affiliated with Naughty Dog or Sony Interactive Entertainment. Gameplay images are from The Last of Us Part II. The level recreation and behavior tree are my own, built in Unreal Engine 5, and are approximations, not exact copies.</p>
+</div>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<div class="content-wrap">
+  <h2 class="section-title">// THE_DECK</h2>
+  <div class="deck-embed">
+    <iframe src="https://embed.figma.com/slides/MJtirw4HFay9Zk5RdCOh3t/TLOU2-Analysis---Hillcrest-%7C-Portfolio?node-id=1-32&amp;embed-host=share" title="The Last of Us Part II: Hillcrest Analysis slide deck (Figma)" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p class="ld-step-text">Use the arrows to step through the live deck. Every slide is also below as an image.</p>
+</div>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<div class="content-wrap">
+  <h2 class="section-title">// KEY_TAKEAWAYS</h2>
+  <div class="resp-grid">
+
+    <div class="resp-card">
+      <div class="resp-card-title">THREE ROUTES, ONE ROOM</div>
+      <p>The very first room shows the player three clear routes: an aggressive route with half-cover one step from the enemy, a stealth route that wraps behind them through cover, pickups and tall grass, and an in-between route of full cover for getting close unseen.</p>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-card-title">WHY THE ROUTES ARE NECESSARY</div>
+      <p>The routes add agency, letting the player choose how to take out enemies. But mapping approximate central and peripheral vision cones and the dog's scent trail shows players also need more than one route just to avoid being detected.</p>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-card-title">ENEMY BEHAVIOR TREE</div>
+      <p>Built a general behavior tree in UE5 for the non-infected enemies, recreated from theory and public information on The Last of Us: four primary states, Combat, Search, Investigate and Patrol, with patrol as the fallback.</p>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-card-title">PACING: CAT AND MOUSE</div>
+      <p>Hillcrest follows a three-act structure. Ellie starts as the cat in tense stealth combat (with dogs introduced), gets a brief respite when Jesse arrives, then becomes the mouse in a climactic driving escape. Rest gives the climax its weight.</p>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-card-title">THE MIRROR OF ELLIE'S JOURNEY</div>
+      <p>Boris, on a fanatical quest for revenge against the WLF, is a warning of what Ellie could become. She takes his bow from his infected body, inheriting his weapon, while his rage destroyed the community he set out to protect.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider" aria-hidden="true">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+
+<div class="content-wrap">
+  <h2 class="section-title">// ALL_SLIDES</h2>
+  <p class="ld-step-text">Click any slide to view it full screen.</p>
+  <div style="display:grid;gap:24px;max-width:1000px">
+    <img src="images/tlou-01.jpg" alt="Slide 1: The Last of Us Part II, Hillcrest Analysis, over a screenshot of the overgrown Hillcrest street sign" class="gallery-img" loading="lazy">
+    <img src="images/tlou-02.jpg" alt="Slide 2: Hi, I'm Corvin. This deck is a look at my design brain, applied to Hillcrest, my favorite level in The Last of Us Part II" class="gallery-img" loading="lazy">
+    <img src="images/tlou-03.jpg" alt="Slide 3: Room routes. Hillcrest stealth room 1: the level shows the player its different routes even in the first room" class="gallery-img" loading="lazy">
+    <img src="images/tlou-04.jpg" alt="Slide 4: Room routes recreated in Unreal Engine: the aggressive route, the stealth route and the in-between route drawn over a top-down blockout" class="gallery-img" loading="lazy">
+    <img src="images/tlou-05.jpg" alt="Slide 5: These routes are necessary. Sightline approximation with central detection, peripheral detection and scent; players need multiple routes to avoid detection" class="gallery-img" loading="lazy">
+    <img src="images/tlou-06.jpg" alt="Slide 6: Non-infected enemy detection. A general enemy behavior tree in UE5 with four states: combat, search, investigate and patrol" class="gallery-img" loading="lazy">
+    <img src="images/tlou-07.jpg" alt="Slide 7: Pacing, cat and mouse. Tense combat, brief respite and climactic escape reflect the three-act structure" class="gallery-img" loading="lazy">
+    <img src="images/tlou-08.jpg" alt="Slide 8: The mirror of Ellie's journey: Boris's story, the bow, and the end of Hillcrest" class="gallery-img" loading="lazy">
+    <img src="images/tlou-09.jpg" alt="Slide 9: That's all for my write-up. If you like the way I think about games, I'd love to talk" class="gallery-img" loading="lazy">
+    <img src="images/tlou-10.jpg" alt="Slide 10: Works cited" class="gallery-img" loading="lazy">
+  </div>
+</div>
+
+</main>
+<footer><div class="footer-text">© CORVIN ERDOS — INSERT COIN TO CONTINUE</div></footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close fullscreen view">[ X ]</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lightboxImg');
+  var lbClose=document.getElementById('lightboxClose');
+  function openLb(src,alt){lbImg.src=src;lbImg.alt=alt;lb.classList.add('active');document.body.style.overflow='hidden';lbClose.focus();}
+  function closeLb(){lb.classList.remove('active');document.body.style.overflow='';}
+  document.querySelectorAll('.gallery-img').forEach(function(img){
+    img.addEventListener('click',function(){openLb(img.src,img.alt);});
+  });
+  lb.addEventListener('click',function(e){if(e.target!==lbImg)closeLb();});
+  lbClose.addEventListener('click',closeLb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('active'))closeLb();});
+})();
+</script>
+<!-- Send "back" links to the homepage the visitor came from (design / game dev / programming) -->
+<script>(function(){try{var h=sessionStorage.getItem('home');if(!h||h==='index.html'||!/^(gamedev|programming)\.html$/.test(h))return;document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/^index\.html/,h));});}catch(e){}})();</script>
+</body>
+</html>

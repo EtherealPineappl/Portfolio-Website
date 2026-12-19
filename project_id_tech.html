@@ -164,5 +164,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('active'))closeLb();});
 })();
 </script>
+<!-- Send "back" links to the homepage the visitor came from (design / game dev / programming) -->
+<script>(function(){try{var h=sessionStorage.getItem('home');if(!h||h==='index.html'||!/^(gamedev|programming)\.html$/.test(h))return;document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/^index\.html/,h));});}catch(e){}})();</script>
 </body>
 </html>
